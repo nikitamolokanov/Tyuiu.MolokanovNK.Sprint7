@@ -6,5 +6,10 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
         {
             InitializeComponent();
         }
+
+        private void FormMain_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

@@ -1,4 +1,5 @@
-﻿namespace Tyuiu.MolokanovNK.Sprint7.V1.Lib
+﻿
+namespace Tyuiu.MolokanovNK.Sprint7.V1.Lib
 {
     public class DataService
     {
@@ -10,24 +11,35 @@
             public string Color { get; set; }
         }
 
-        public class Service_MNK
+        public class CarService_MNK
         {
             private List<Data_MNK> _cars = new();
             private readonly string _file = "cars.csv";
 
+            
             public void Load()
             {
-                if (!File.Exists(_file)) return;
-                _cars = File.ReadLines(_file).Select(line => line.Split(';')).Select(parts => new Data_MNK
+;
+
+                
+                if (!File.Exists(_file))
                 {
-                        Number = parts[0],
-                        Brand = parts[1],
-                        Power = int.Parse(parts[2]),
-                        Color = parts[3]
-                }       ).ToList();
+                    _cars = new List<Data_MNK>();  
+                    return;
+                }
+
+                
             }
 
-            public void Save() =>File.WriteAllLines(_file, _cars.Select(c => $"{c.Number};{c.Brand};{c.Power};{c.Color}"));
+          
+            public void Save(List<Data_MNK> cars)
+            {
+                _cars = cars;  
+
+                
+                File.WriteAllLines(_file,
+                    _cars.Select(c => $"{c.Number};{c.Brand};{c.Power};{c.Color}"));
+            }
 
             public void Add(Data_MNK car) => _cars.Add(car);
             public List<Data_MNK> GetAll() => _cars;
@@ -75,6 +87,8 @@
 
                 return result;
             }
+
+           
         }
     }
 }
