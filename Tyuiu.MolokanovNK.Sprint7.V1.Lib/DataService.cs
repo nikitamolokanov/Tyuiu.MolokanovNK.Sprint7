@@ -1,14 +1,28 @@
 ﻿
+
 namespace Tyuiu.MolokanovNK.Sprint7.V1.Lib
 {
     public class DataService
     {
         public class Data_MNK
         {
-            public string Number { get; set; }    // Номерной знак
-            public string Brand { get; set; }     // Марка
-            public int Power { get; set; }        // Мощность
-            public string Color { get; set; }     // Цвет
+            // Добавляем конструктор для инициализации свойств
+            public Data_MNK()
+            {
+                Number = "";    // Инициализируем пустой строкой
+                Brand = "";     // Инициализируем пустой строкой
+                Color = "";     // Инициализируем пустой строкой
+            }
+
+            // Или можно сделать свойства nullable:
+            // public string? Number { get; set; }
+            // public string? Brand { get; set; }
+            // public string? Color { get; set; }
+
+            public string Number { get; set; }
+            public string Brand { get; set; }
+            public int Power { get; set; }
+            public string Color { get; set; }
         }
 
         public class CarService_MNK
@@ -18,14 +32,15 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1.Lib
             private readonly string _file = "cars.csv";
 
             // Загрузка данных из файла
-            public void Load()
+            public int Load(Action<string> logMessage = null)
             {
                 _cars.Clear();
+                int loadedCount = 0;
 
                 if (!File.Exists(_file))
                 {
-                    Console.WriteLine($"Файл {_file} не существует, создан пустой список");
-                    return;
+                    logMessage?.Invoke($"Файл {_file} не существует");
+                    return 0;
                 }
 
                 try
@@ -44,15 +59,17 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1.Lib
                                 Color = parts[3]
                             };
                             _cars.Add(car);
+                            loadedCount++;
                         }
                     }
-                    Console.WriteLine($"Загружено {_cars.Count} записей об автомобилях");
+                    logMessage?.Invoke($"Загружено {loadedCount} записей об автомобилях");
+                    return loadedCount;
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine($"Ошибка при загрузке данных: {ex.Message}");
+                    logMessage?.Invoke($"Ошибка при загрузке данных: {ex.Message}");
+                    return 0;
                 }
-
             }
 
             // Сохранение данных в файл
