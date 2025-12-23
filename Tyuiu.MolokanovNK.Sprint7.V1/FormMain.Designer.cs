@@ -38,11 +38,13 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             panelSearchCar_MNK = new Panel();
+            buttonGuide_MNK = new Button();
             buttonHelp_MNK = new Button();
             buttonSearch_MNK = new Button();
             textBoxSearch_MNK = new TextBox();
             labelSearch_MNK = new Label();
             panelControl_MNK = new Panel();
+            buttonChart_MNK = new Button();
             buttonEdit_MNK = new Button();
             buttonAdd_MNK = new Button();
             buttonSave_MNK = new Button();
@@ -87,6 +89,7 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
             // panelSearchCar_MNK
             // 
             panelSearchCar_MNK.BackColor = SystemColors.ButtonFace;
+            panelSearchCar_MNK.Controls.Add(buttonGuide_MNK);
             panelSearchCar_MNK.Controls.Add(buttonHelp_MNK);
             panelSearchCar_MNK.Controls.Add(buttonSearch_MNK);
             panelSearchCar_MNK.Controls.Add(textBoxSearch_MNK);
@@ -94,24 +97,39 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
             panelSearchCar_MNK.Dock = DockStyle.Top;
             panelSearchCar_MNK.Location = new Point(0, 0);
             panelSearchCar_MNK.Name = "panelSearchCar_MNK";
-            panelSearchCar_MNK.Size = new Size(971, 60);
+            panelSearchCar_MNK.Size = new Size(1018, 60);
             panelSearchCar_MNK.TabIndex = 0;
+            // 
+            // buttonGuide_MNK
+            // 
+            buttonGuide_MNK.BackColor = SystemColors.ButtonFace;
+            buttonGuide_MNK.Dock = DockStyle.Right;
+            buttonGuide_MNK.Image = Properties.Resources.information;
+            buttonGuide_MNK.Location = new Point(868, 0);
+            buttonGuide_MNK.Name = "buttonGuide_MNK";
+            buttonGuide_MNK.Size = new Size(75, 60);
+            buttonGuide_MNK.TabIndex = 10;
+            toolTipButton_MNK.SetToolTip(buttonGuide_MNK, "О программе");
+            buttonGuide_MNK.UseVisualStyleBackColor = false;
+            buttonGuide_MNK.Click += buttonGuide_MNK_Click;
             // 
             // buttonHelp_MNK
             // 
             buttonHelp_MNK.BackColor = SystemColors.ButtonFace;
+            buttonHelp_MNK.Dock = DockStyle.Right;
             buttonHelp_MNK.Image = Properties.Resources.help;
-            buttonHelp_MNK.Location = new Point(896, -1);
+            buttonHelp_MNK.Location = new Point(943, 0);
             buttonHelp_MNK.Name = "buttonHelp_MNK";
-            buttonHelp_MNK.Size = new Size(75, 61);
+            buttonHelp_MNK.Size = new Size(75, 60);
             buttonHelp_MNK.TabIndex = 9;
+            toolTipButton_MNK.SetToolTip(buttonHelp_MNK, "Справка");
             buttonHelp_MNK.UseVisualStyleBackColor = false;
             buttonHelp_MNK.Click += buttonHelp_MNK_Click;
             // 
             // buttonSearch_MNK
             // 
             buttonSearch_MNK.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
-            buttonSearch_MNK.Location = new Point(417, 6);
+            buttonSearch_MNK.Location = new Point(464, 6);
             buttonSearch_MNK.Name = "buttonSearch_MNK";
             buttonSearch_MNK.Size = new Size(75, 23);
             buttonSearch_MNK.TabIndex = 2;
@@ -126,7 +144,7 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
             textBoxSearch_MNK.Location = new Point(124, 6);
             textBoxSearch_MNK.Multiline = true;
             textBoxSearch_MNK.Name = "textBoxSearch_MNK";
-            textBoxSearch_MNK.Size = new Size(287, 23);
+            textBoxSearch_MNK.Size = new Size(334, 23);
             textBoxSearch_MNK.TabIndex = 1;
             // 
             // labelSearch_MNK
@@ -142,6 +160,7 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
             // panelControl_MNK
             // 
             panelControl_MNK.BorderStyle = BorderStyle.FixedSingle;
+            panelControl_MNK.Controls.Add(buttonChart_MNK);
             panelControl_MNK.Controls.Add(buttonEdit_MNK);
             panelControl_MNK.Controls.Add(buttonAdd_MNK);
             panelControl_MNK.Controls.Add(buttonSave_MNK);
@@ -151,8 +170,20 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
             panelControl_MNK.Dock = DockStyle.Left;
             panelControl_MNK.Location = new Point(0, 60);
             panelControl_MNK.Name = "panelControl_MNK";
-            panelControl_MNK.Size = new Size(250, 557);
+            panelControl_MNK.Size = new Size(250, 454);
             panelControl_MNK.TabIndex = 1;
+            // 
+            // buttonChart_MNK
+            // 
+            buttonChart_MNK.BackColor = SystemColors.ButtonFace;
+            buttonChart_MNK.Image = Properties.Resources.chart_bar1;
+            buttonChart_MNK.Location = new Point(0, 312);
+            buttonChart_MNK.Name = "buttonChart_MNK";
+            buttonChart_MNK.Size = new Size(75, 55);
+            buttonChart_MNK.TabIndex = 9;
+            toolTipButton_MNK.SetToolTip(buttonChart_MNK, "Заполнить график");
+            buttonChart_MNK.UseVisualStyleBackColor = false;
+            buttonChart_MNK.Click += buttonChart_MNK_Click;
             // 
             // buttonEdit_MNK
             // 
@@ -206,7 +237,7 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
             // 
             buttonDelete_MNK.BackColor = SystemColors.ButtonFace;
             buttonDelete_MNK.Image = Properties.Resources.cross;
-            buttonDelete_MNK.Location = new Point(-1, 146);
+            buttonDelete_MNK.Location = new Point(0, 146);
             buttonDelete_MNK.Name = "buttonDelete_MNK";
             buttonDelete_MNK.Size = new Size(75, 52);
             buttonDelete_MNK.TabIndex = 3;
@@ -237,9 +268,9 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
             panelStats_MNK.Controls.Add(labelCount_MNK);
             panelStats_MNK.Controls.Add(labelStatistics_MNK);
             panelStats_MNK.Dock = DockStyle.Right;
-            panelStats_MNK.Location = new Point(671, 60);
+            panelStats_MNK.Location = new Point(718, 60);
             panelStats_MNK.Name = "panelStats_MNK";
-            panelStats_MNK.Size = new Size(300, 557);
+            panelStats_MNK.Size = new Size(300, 454);
             panelStats_MNK.TabIndex = 2;
             panelStats_MNK.Paint += panelStats_MNK_Paint;
             // 
@@ -312,15 +343,16 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
             chartStats_MNK.Dock = DockStyle.Bottom;
             legend1.Name = "Legend1";
             chartStats_MNK.Legends.Add(legend1);
-            chartStats_MNK.Location = new Point(250, 440);
+            chartStats_MNK.Location = new Point(250, 336);
             chartStats_MNK.Name = "chartStats_MNK";
             series1.ChartArea = "ChartArea1";
             series1.Legend = "Legend1";
             series1.Name = "Series1";
             chartStats_MNK.Series.Add(series1);
-            chartStats_MNK.Size = new Size(421, 177);
+            chartStats_MNK.Size = new Size(468, 178);
             chartStats_MNK.TabIndex = 3;
-            chartStats_MNK.Text = "chart1";
+            chartStats_MNK.Text = "Характеристики машин";
+            chartStats_MNK.Click += chartStats_MNK_Click;
             // 
             // dataGridViewCars_MNK
             // 
@@ -342,7 +374,7 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
             dataGridViewCars_MNK.Name = "dataGridViewCars_MNK";
             dataGridViewCars_MNK.ReadOnly = true;
             dataGridViewCars_MNK.RowHeadersVisible = false;
-            dataGridViewCars_MNK.Size = new Size(421, 380);
+            dataGridViewCars_MNK.Size = new Size(468, 277);
             dataGridViewCars_MNK.TabIndex = 4;
             dataGridViewCars_MNK.CellContentClick += dataGridViewCars_MNK_CellContentClick;
             // 
@@ -386,15 +418,16 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
             panelFilter_MNK.Controls.Add(comboBoxSort_MNK);
             panelFilter_MNK.Controls.Add(labelSort_MNK);
             panelFilter_MNK.Dock = DockStyle.Bottom;
-            panelFilter_MNK.Location = new Point(250, 315);
+            panelFilter_MNK.Location = new Point(250, 211);
             panelFilter_MNK.Name = "panelFilter_MNK";
-            panelFilter_MNK.Size = new Size(421, 125);
+            panelFilter_MNK.Size = new Size(468, 125);
             panelFilter_MNK.TabIndex = 5;
             panelFilter_MNK.Paint += panelFilter_MNK_Paint;
             // 
             // buttonSort_MNK
             // 
-            buttonSort_MNK.Location = new Point(248, 18);
+            buttonSort_MNK.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
+            buttonSort_MNK.Location = new Point(290, 18);
             buttonSort_MNK.Name = "buttonSort_MNK";
             buttonSort_MNK.Size = new Size(153, 23);
             buttonSort_MNK.TabIndex = 8;
@@ -404,7 +437,8 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
             // 
             // buttonDoneFilter_MNK
             // 
-            buttonDoneFilter_MNK.Location = new Point(248, 73);
+            buttonDoneFilter_MNK.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
+            buttonDoneFilter_MNK.Location = new Point(290, 73);
             buttonDoneFilter_MNK.Name = "buttonDoneFilter_MNK";
             buttonDoneFilter_MNK.Size = new Size(153, 23);
             buttonDoneFilter_MNK.TabIndex = 7;
@@ -415,7 +449,7 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
             // buttonReset_MNK
             // 
             buttonReset_MNK.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
-            buttonReset_MNK.Location = new Point(248, 47);
+            buttonReset_MNK.Location = new Point(290, 44);
             buttonReset_MNK.Name = "buttonReset_MNK";
             buttonReset_MNK.Size = new Size(154, 23);
             buttonReset_MNK.TabIndex = 6;
@@ -439,7 +473,7 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
             comboBoxFilter_MNK.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             comboBoxFilter_MNK.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBoxFilter_MNK.FormattingEnabled = true;
-            comboBoxFilter_MNK.Items.AddRange(new object[] { "Все", "Toyota ", "BMW, ", "Mercedes ", "Audi", "Honda", "Ford", "Chevrolet", " Volkswagen ", "Hyundai ", "Kia" });
+            comboBoxFilter_MNK.Items.AddRange(new object[] { "Все", "Toyota ", "BMW", "Mercedes ", "Audi", "Honda", "Ford", "Chevrolet", "Volkswagen ", "Hyundai ", "Kia" });
             comboBoxFilter_MNK.Location = new Point(3, 73);
             comboBoxFilter_MNK.Name = "comboBoxFilter_MNK";
             comboBoxFilter_MNK.Size = new Size(150, 23);
@@ -451,7 +485,7 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
             statusStrip_MNK.Items.AddRange(new ToolStripItem[] { toolStripStatusLabel_MNK });
             statusStrip_MNK.Location = new Point(0, 99);
             statusStrip_MNK.Name = "statusStrip_MNK";
-            statusStrip_MNK.Size = new Size(419, 24);
+            statusStrip_MNK.Size = new Size(466, 24);
             statusStrip_MNK.TabIndex = 3;
             statusStrip_MNK.Text = "statusStrip1";
             statusStrip_MNK.ItemClicked += statusStrip_MNK_ItemClicked;
@@ -496,12 +530,17 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
             // 
             saveFileDialog_MNK.Filter = "CSV файлы (*.csv)|*.csv|Все файлы (*.*)|*.*";
             // 
+            // toolTipButton_MNK
+            // 
+            toolTipButton_MNK.IsBalloon = true;
+            toolTipButton_MNK.Popup += toolTipButton_MNK_Popup;
+            // 
             // FormMain_MNK
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
-            ClientSize = new Size(971, 617);
+            ClientSize = new Size(1018, 514);
             Controls.Add(panelFilter_MNK);
             Controls.Add(dataGridViewCars_MNK);
             Controls.Add(chartStats_MNK);
@@ -526,6 +565,16 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
             statusStrip_MNK.ResumeLayout(false);
             statusStrip_MNK.PerformLayout();
             ResumeLayout(false);
+        }
+
+        private void toolTipButton_MNK_Popup(object sender, PopupEventArgs e)
+        {
+            
+        }
+
+        private void chartStats_MNK_Click(object sender, EventArgs e)
+        {
+            
         }
 
         private void FormMain_Load(object sender, EventArgs e)
@@ -646,5 +695,7 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
         private Button buttonSort_MNK;
         private Button buttonHelp_MNK;
         private ToolTip toolTipButton_MNK;
+        private Button buttonGuide_MNK;
+        private Button buttonChart_MNK;
     }
 }

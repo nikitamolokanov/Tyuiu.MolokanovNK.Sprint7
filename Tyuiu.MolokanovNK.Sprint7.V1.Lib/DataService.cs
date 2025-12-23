@@ -14,11 +14,7 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1.Lib
                 Color = "";     // Инициализируем пустой строкой
             }
 
-            // Или можно сделать свойства nullable:
-            // public string? Number { get; set; }
-            // public string? Brand { get; set; }
-            // public string? Color { get; set; }
-
+           
             public string Number { get; set; }
             public string Brand { get; set; }
             public int Power { get; set; }

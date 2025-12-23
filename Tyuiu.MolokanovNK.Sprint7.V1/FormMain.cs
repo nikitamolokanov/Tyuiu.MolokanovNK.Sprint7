@@ -2,6 +2,7 @@
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
 
 
 using Tyuiu.MolokanovNK.Sprint7.V1.Lib;
@@ -296,7 +297,7 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
         {
             var stats = ds.GetPowerStats();
 
-            
+
             if (statusStrip_MNK != null)
             {
                 statusStrip_MNK.Text = $"Всего: {stats.count} машин | " +
@@ -346,7 +347,7 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
                 toolStripStatusLabel_MNK.Text = message;
             }
 
-            
+
             if (statusStrip_MNK != null)
             {
                 statusStrip_MNK.Text = message;
@@ -384,56 +385,31 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
 
         private void buttonDoneFilter_MNK_Click(object sender, EventArgs e)
         {
-            try
+            var allCars = ds.GetAll();
+            var result = allCars.ToList(); // Начинаем со всех
+
+            // Фильтр по марке (если выбрана в ComboBox)
+            if (comboBoxFilter_MNK != null && comboBoxFilter_MNK.SelectedIndex > 0)
             {
-                // 1. Проверяем, есть ли поля для фильтрации на форме
-                bool hasFilterControls = CheckFilterControlsExist();
-
-                if (!hasFilterControls)
-                {
-                    MessageBox.Show("На форме нет элементов для фильтрации.\nДобавьте TextBox для поиска.",
-                                   "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                // 2. Получаем все автомобили
-                var allCars = ds.GetAll();
-
-                // 3. Начинаем фильтрацию
-                var filteredCars = allCars;
-
-                // 4. Фильтр по номеру 
-                if (textBoxSearch_MNK != null && !string.IsNullOrWhiteSpace(textBoxSearch_MNK.Text))
-                {
-                    string searchText = textBoxSearch_MNK.Text.Trim();
-                    filteredCars = filteredCars
-                        .Where(c => c.Number.Contains(searchText, StringComparison.OrdinalIgnoreCase))
-                        .ToList();
-
-                    toolStripStatusLabel_MNK.Text = $"Поиск по номеру: '{searchText}'";
-                }
-
-                // 5. для фильтрации марок
-                if (comboBoxFilter_MNK != null && comboBoxFilter_MNK.SelectedIndex > 0)
-                {
-                    string selectedBrand = comboBoxFilter_MNK.Text;
-                    filteredCars = filteredCars
-                        .Where(c => c.Brand.Equals(selectedBrand, StringComparison.OrdinalIgnoreCase))
-                        .ToList();
-
-                    toolStripStatusLabel_MNK.Text += $", Марка: '{selectedBrand}'";
-                }
-
-
-
-                // 7. Отображаем результат
-                DisplayFilteredCars(filteredCars, allCars.Count);
+                string brand = comboBoxFilter_MNK.Text;
+                result = result.Where(c => c.Brand == brand).ToList();
             }
-            catch (Exception ex)
+
+            // Фильтр по номеру (если введен в TextBox)
+            if (textBoxSearch_MNK != null && !string.IsNullOrWhiteSpace(textBoxSearch_MNK.Text))
             {
-                MessageBox.Show($"Ошибка при фильтрации: {ex.Message}",
-                               "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                string number = textBoxSearch_MNK.Text;
+                result = result.Where(c => c.Number.Contains(number)).ToList();
             }
+
+            // Отображаем результат
+            dataGridViewCars_MNK.Rows.Clear();
+            foreach (var car in result)
+            {
+                dataGridViewCars_MNK.Rows.Add(car.Number, car.Brand, car.Power, car.Color);
+            }
+
+            toolStripStatusLabel_MNK.Text = $"Найдено {result.Count} автомобилей";
         }
 
         // Проверяем, есть ли элементы фильтрации на форме
@@ -445,9 +421,7 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
             // Ищем ComboBox для фильтрации
             bool hasComboBox = comboBoxFilter_MNK != null;
 
-            // Ищем другие элементы фильтрации
-            // bool hasMinPower = numericUpDownMinPower_MNK != null;
-            // bool hasMaxPower = numericUpDownMaxPower_MNK != null;
+
 
             return hasSearchBox || hasComboBox;
         }
@@ -512,10 +486,10 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
             }
         }
 
-        
+
         private void buttonDoneFilter_MNK_Click_Simple(object sender, EventArgs e)
         {
-            
+
 
             // Проверяем поле поиска
             if (textBoxSearch_MNK == null || string.IsNullOrWhiteSpace(textBoxSearch_MNK.Text))
@@ -570,7 +544,7 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
             //  процент найденных
             double percentage = totalCount > 0 ? (filteredCount * 100.0) / totalCount : 0;
 
-           
+
             if (labelFilter_MNK != null)
             {
                 labelFilter_MNK.Text = $"Найдено: {filteredCount} ({percentage:F1}%)";
@@ -601,6 +575,16 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
 
             toolStripStatusLabel_MNK.Text = $"Отсортировано: {comboBoxSort_MNK.Text}";
         }
+
+        private void buttonGuide_MNK_MouseEnter(object sender, EventArgs e)
+        {
+            toolTipButton_MNK.ToolTipTitle = "О программе";
+        }
+
+        private void buttonHelp_MNK_MouseEnter(object sender, EventArgs e)
+        {
+            toolTipButton_MNK.ToolTipTitle = "Справка";
+        }
         private void buttonOpenFile_MNK_MouseEnter(object sender, EventArgs e)
         {
             toolTipButton_MNK.ToolTipTitle = "Открыть CSV файл";
@@ -628,7 +612,11 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
         private void buttonEdit_MNK_MouseEnter(object sender, EventArgs e)
         {
             toolTipButton_MNK.ToolTipTitle = "Редактирование";
-               
+
+        }
+        private void buttonChart_MNK_MouseEnter(object sender, EventArgs e)
+        {
+            toolTipButton_MNK.ToolTipTitle = "Заполнить график";
         }
 
 
@@ -646,6 +634,38 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
         private void comboBoxFilter_MNK_SelectedIndexChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void ApplyBrandFilter()
+        {
+            string selectedBrand = comboBoxFilter_MNK.Text;
+            var cars = ds.GetAll();
+
+            var filteredCars = cars
+                .Where(c => c.Brand.Equals(selectedBrand, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+
+            // Обновляем таблицу
+            dataGridViewCars_MNK.Rows.Clear();
+            foreach (var car in filteredCars)
+            {
+                dataGridViewCars_MNK.Rows.Add(car.Number, car.Brand, car.Power, car.Color);
+            }
+
+            toolStripStatusLabel_MNK.Text = $"Показано {filteredCars.Count} автомобилей марки {selectedBrand}";
+        }
+
+        private void ShowAllCars()
+        {
+            var cars = ds.GetAll();
+            dataGridViewCars_MNK.Rows.Clear();
+
+            foreach (var car in cars)
+            {
+                dataGridViewCars_MNK.Rows.Add(car.Number, car.Brand, car.Power, car.Color);
+            }
+
+            toolStripStatusLabel_MNK.Text = $"Показаны все {cars.Count} автомобилей";
         }
 
         private void labelFilter_MNK_Click(object sender, EventArgs e)
@@ -680,6 +700,63 @@ namespace Tyuiu.MolokanovNK.Sprint7.V1
             FormAbout formAbout = new FormAbout();
             formAbout.ShowDialog();
         }
+
+        private void buttonGuide_MNK_Click(object sender, EventArgs e)
+        {
+            FormGuide formGuide = new FormGuide();
+            formGuide.ShowDialog();
+        }
+
+
+
+        private void buttonChart_MNK_Click(object sender, EventArgs e)
+        {
+            var cars = ds.GetAll();
+
+            if (cars.Count == 0)
+            {
+                MessageBox.Show("Нет данных");
+                return;
+            }
+
+            // Очищаем график
+            chartStats_MNK.Series.Clear();
+
+            // Столбцы по маркам (сколько машин каждой марки)
+            chartStats_MNK.Series.Add("Количество по маркам");
+
+            // Группируем по маркам
+            var brandGroups = cars
+                .GroupBy(c => c.Brand)
+                .Select(g => new { Brand = g.Key, Count = g.Count() })
+                .ToList();
+
+            foreach (var group in brandGroups)
+            {
+                chartStats_MNK.Series["Количество по маркам"].Points.AddY(group.Count);
+
+                // Подписываем маркой
+                int lastIndex = chartStats_MNK.Series["Количество по маркам"].Points.Count - 1;
+                chartStats_MNK.Series["Количество по маркам"].Points[lastIndex].AxisLabel = group.Brand;
+            }
+
+            // МАКСИМАЛЬНАЯ мощность по маркам
+            chartStats_MNK.Series.Add("Максимальная мощность");
+
+            foreach (var group in brandGroups)
+            {
+                var carsOfBrand = cars.Where(c => c.Brand == group.Brand).ToList();
+                int maxPower = carsOfBrand.Max(c => c.Power); // ← ВОТ ОНА!
+
+                chartStats_MNK.Series["Максимальная мощность"].Points.AddY(maxPower);
+            }
+
+            toolStripStatusLabel_MNK.Text = $"График построен. Марок: {brandGroups.Count}";
+        }
+
+       
+
+       
     }
 }
 

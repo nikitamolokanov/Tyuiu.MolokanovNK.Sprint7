@@ -79,6 +79,7 @@
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "FormAbout";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Справка";
             ((System.ComponentModel.ISupportInitialize)pictureBoxAvatar_MNK).EndInit();
             ResumeLayout(false);
